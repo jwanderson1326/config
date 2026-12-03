@@ -1,0 +1,48 @@
+# Ghostty config — ported from ~/.config/alacritty/alacritty.toml
+# Docs: https://ghostty.org/docs/config/reference
+#
+# Handy CLI:
+#   ghostty +validate-config              check this file
+#   ghostty +list-keybinds                what's actually bound (defaults + mine)
+#   ghostty +list-actions                 everything you *could* bind
+#   ghostty +list-themes                  interactive theme previewer
+#   ghostty +show-config --default --docs every option, documented
+
+# --- Shell: launch straight into tmux (same as alacritty) ---------------------
+# Note: this applies to every Ghostty window/tab/split, so each one starts a
+# fresh tmux session. Comment out to get a plain zsh and try Ghostty's own
+# tabs/splits instead.
+command = /usr/bin/tmux -2 -f /home/justin/.config/tmux/tmux.conf
+# tmux is always a "running process", so Ghostty would ask on every close
+confirm-close-surface = false
+
+# --- Theme & font -------------------------------------------------------------
+theme = Ayu Mirage
+font-family = JetBrainsMonoNL Nerd Font
+font-size = 12
+
+# --- Cursor -------------------------------------------------------------------
+cursor-style-blink = false
+
+# --- Window -------------------------------------------------------------------
+maximize = true
+title = Justin
+window-padding-x = 2
+window-padding-y = 2
+# equivalent of alacritty's dynamic_padding
+window-padding-balance = true
+mouse-hide-while-typing = true
+
+# --- Keybindings --------------------------------------------------------------
+# Ghostty's defaults are KEPT. Audited against tmux.conf (prefix C-f,
+# vim-tmux-navigator C-h/j/k/l/\), zsh and nvim: none of the Linux defaults
+# touch those. Only changes are below.
+
+# ctrl+enter = fullscreen by default; that steals ctrl+enter from TUI apps
+# (nvim, Claude Code, etc.). Use your alacritty binding instead.
+keybind = ctrl+enter=unbind
+keybind = alt+enter=toggle_fullscreen
+
+# Carried over from alacritty
+keybind = super+q=quit
+keybind = super+w=close_window

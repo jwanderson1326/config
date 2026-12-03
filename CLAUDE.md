@@ -1,10 +1,16 @@
 # config
 
-Personal dotfiles (Ubuntu, zsh, tmux, Neovim).
+Personal dotfiles (Ubuntu, zsh, tmux, Neovim, Ghostty).
 
 - `dotfiles/` mirrors `$HOME` and is linked in with GNU stow
   (`stow -d ~/config -t ~ dotfiles`). Editing `~/.config/nvim/...` edits this
-  repo. `.bashrc` is currently a plain file in `$HOME`, not a link.
+  repo. Check with `stow -n -v ...` first; links must be relative (stow ignores
+  absolute symlinks and reports them as conflicts).
+- Keep machine-local files out of `dotfiles/` (e.g. `.claude/settings.local.json`,
+  ignored globally): stow sees them even when git ignores them.
+- Ghostty (`dotfiles/.config/ghostty/config`) launches tmux and keeps its default
+  keybinds; only ones that clash with tmux/TUI apps are unbound. Validate with
+  `ghostty +validate-config`.
 - `scripts/ubuntu/` holds machine bootstrap scripts (apt and custom installs).
 - CLI tools and language runtimes are managed by mise:
   `dotfiles/.config/mise/config.toml`. Add tools there rather than through apt

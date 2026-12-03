@@ -35,6 +35,13 @@ if ! command -v mise >/dev/null; then
   curl https://mise.run | sh
 fi
 
+if ! command -v ghostty >/dev/null; then
+  # No official Ubuntu 24.04 package; snap is built with Ghostty's own scripts
+  # and tested in its CI. See: https://ghostty.org/docs/install/binary
+  echo 'INSTALLING: ghostty'
+  sudo snap install ghostty --classic
+fi
+
 if ! command -v zoom >/dev/null; then
   echo 'INSTALLING: zoom'
   sudo apt update

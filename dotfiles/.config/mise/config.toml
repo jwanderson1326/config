@@ -27,7 +27,7 @@ kustomize = "5.6.0"
 lua-language-server = "latest"
 minikube = "latest"
 node = "20"
-python = "3.12"
+python = "3.14"
 postgres = "latest"
 shellcheck = "latest"
 shfmt = "latest"
@@ -39,6 +39,17 @@ tflint = "latest"
 tmux = "3.2"
 tree-sitter = "latest"
 vault = "latest"
+vercel = { version = "latest", allow_builds = ["esbuild"], trust_policy_excludes = [
+  "undici",
+  "@vercel/vc-native-darwin-arm64",
+  "@vercel/vc-native-darwin-x64",
+  "@vercel/vc-native-linux-x64",
+  "@vercel/vc-native-linux-arm64",
+  "@vercel/vc-native-linux-x64-musl",
+  "@vercel/vc-native-linux-arm64-musl",
+  "@vercel/vc-native-win32-x64",
+  "@vercel/vc-native-win32-arm64",
+] }
 yq = "latest"
 "cargo:bat" = "latest"
 "cargo:cargo-deb" = "latest"

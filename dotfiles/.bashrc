@@ -23,27 +23,26 @@ export AWS_REGION=us-east-1
 ################################################################
 # Claude Code
 ################################################################
-function claude-work() {
-  export CLAUDE_CODE_USE_BEDROCK=1
-  export CLAUDE_CODE_MAX_OUTPUT_TOKENS=16192
-  export ANTHROPIC_MODEL=global.anthropic.claude-sonnet-5
-  export ANTHROPIC_DEFAULT_OPUS_MODEL=global.anthropic.claude-opus-5-5
-  export ANTHROPIC_DEFAULT_SONNET_MODEL=global.anthropic.claude-sonnet-5
-  export ANTHROPIC_DEFAULT_HAIKU_MODEL=global.anthropic.claude-haiku-4-5-20251001-v1:0
-}
+# Work (Bedrock) is the default for plain `claude`
+export CLAUDE_CODE_USE_BEDROCK=1
+export CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384
+export ANTHROPIC_DEFAULT_OPUS_MODEL=global.anthropic.claude-opus-5-5
+export ANTHROPIC_DEFAULT_SONNET_MODEL=global.anthropic.claude-sonnet-5-5
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=global.anthropic.claude-haiku-5-5
 
+# Personal (Claude Pro) for a single invocation; leaves the shell untouched
 function claude-personal() {
-  unset CLAUDE_CODE_USE_BEDROCK
-  unset ANTHROPIC_MODEL
-  unset ANTHROPIC_DEFAULT_OPUS_MODEL
-  unset ANTHROPIC_DEFAULT_SONNET_MODEL
-  unset ANTHROPIC_DEFAULT_HAIKU_MODEL
-  unset CLAUDE_CODE_SUBAGENT_MODEL
-  unset CLAUDE_CODE_MAX_OUTPUT_TOKENS
-  echo "Claude Code: using Claude Pro (personal)"
+  env -u CLAUDE_CODE_USE_BEDROCK \
+      -u ANTHROPIC_MODEL \
+      -u ANTHROPIC_DEFAULT_OPUS_MODEL \
+      -u ANTHROPIC_DEFAULT_SONNET_MODEL \
+      -u ANTHROPIC_DEFAULT_HAIKU_MODEL \
+      -u CLAUDE_CODE_SUBAGENT_MODEL \
+      -u CLAUDE_CODE_MAX_OUTPUT_TOKENS \
+      claude "$@"
 }
 
-claude-work
+alias claude-mute="bash ~/.claude/hooks/toggle-mute.sh"
 
 ################################################################
 # PATH
